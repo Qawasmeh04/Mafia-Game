@@ -1,0 +1,67 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-gray-950 text-white antialiased font-sans;
+  }
+  * { box-sizing: border-box; }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar       { width: 4px; height: 4px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { @apply bg-gray-700 rounded-full; }
+}
+
+@layer utilities {
+  .glass {
+    @apply bg-white/5 backdrop-blur-md border border-white/10;
+  }
+  .glass-dark {
+    @apply bg-black/40 backdrop-blur-lg border border-white/5;
+  }
+  .text-glow-red {
+    text-shadow: 0 0 10px rgba(197, 28, 61, 0.6);
+  }
+}
+
+@layer components {
+  /* ── Card container ── */
+  .card {
+    @apply rounded-xl border border-gray-700/60 bg-gray-800/50 backdrop-blur-sm shadow-xl;
+  }
+
+  /* ── Buttons ── */
+  .btn {
+    @apply px-4 py-2 rounded-lg font-semibold transition-all duration-150
+           disabled:opacity-40 disabled:cursor-not-allowed focus:outline-none
+           focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-950;
+  }
+  .btn-primary {
+    @apply btn bg-red-700 hover:bg-red-600 text-white focus:ring-red-500;
+  }
+  .btn-secondary {
+    @apply btn bg-gray-700 hover:bg-gray-600 text-white focus:ring-gray-500;
+  }
+  .btn-amber {
+    @apply btn bg-amber-700 hover:bg-amber-600 text-white focus:ring-amber-500;
+  }
+
+  /* ── Form elements ── */
+  .input-field {
+    @apply w-full px-3 py-2 rounded-lg bg-gray-900 border border-gray-600 text-white
+           placeholder-gray-500 focus:outline-none focus:border-red-500
+           transition-colors duration-150;
+  }
+  .select-field {
+    @apply w-full px-3 py-2 rounded-lg bg-gray-900 border border-gray-600 text-white
+           focus:outline-none focus:border-red-500 transition-colors duration-150 cursor-pointer;
+  }
+
+  /* ── Playing card suits ── */
+  .suit-spade  { @apply text-gray-100; }   /* ♠ */
+  .suit-heart  { @apply text-red-400;  }   /* ♥ */
+}
